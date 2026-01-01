@@ -1,0 +1,775 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Robert Monroe | Exploring Consciousness Workshops</title>
+  <style>
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      line-height: 1.6;
+      color: #222;
+      background: #f7f7fa;
+    }
+
+    a {
+      text-decoration: none;
+      color: inherit;
+    }
+
+    header {
+      background: radial-gradient(circle at top left, #0f172a, #020617);
+      color: #f9fafb;
+      padding: 1rem 0;
+      position: sticky;
+      top: 0;
+      z-index: 10;
+    }
+
+    .container {
+      width: 90%;
+      max-width: 1100px;
+      margin: 0 auto;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      font-size: 0.95rem;
+      text-transform: uppercase;
+    }
+
+    .nav-links {
+      display: flex;
+      gap: 1.5rem;
+      font-size: 0.95rem;
+    }
+
+    .nav-links a {
+      position: relative;
+      padding-bottom: 0.1rem;
+    }
+
+    .nav-links a::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      bottom: 0;
+      width: 0;
+      height: 2px;
+      background: #38bdf8;
+      transition: width 0.2s ease;
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    .hero {
+      background: radial-gradient(circle at top, #020617, #020617 40%, #0b1120 100%);
+      color: #e5e7eb;
+      padding: 4.5rem 0 4rem;
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 3fr 2fr;
+      gap: 3rem;
+      align-items: center;
+    }
+
+    .hero h1 {
+      font-size: clamp(2.4rem, 4vw, 3.1rem);
+      margin-bottom: 1rem;
+    }
+
+    .hero h1 span {
+      color: #38bdf8;
+    }
+
+    .hero p {
+      font-size: 1.02rem;
+      max-width: 40rem;
+      margin-bottom: 1.8rem;
+      color: #d1d5db;
+    }
+
+    .hero-highlight {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+      padding: 0.4rem 0.8rem;
+      border-radius: 999px;
+      background: rgba(15, 23, 42, 0.7);
+      border: 1px solid rgba(148, 163, 184, 0.4);
+      font-size: 0.8rem;
+      margin-bottom: 1rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #9ca3af;
+    }
+
+    .hero-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.9rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      padding: 0.7rem 1.4rem;
+      border-radius: 999px;
+      font-size: 0.95rem;
+      font-weight: 500;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: transform 0.12s ease, box-shadow 0.12s ease, background 0.12s ease, border-color 0.12s ease;
+    }
+
+    .btn-primary {
+      background: linear-gradient(to right, #0ea5e9, #22c55e);
+      color: #0b1120;
+      box-shadow: 0 9px 25px rgba(15, 118, 110, 0.4);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-1px);
+      box-shadow: 0 12px 32px rgba(15, 118, 110, 0.5);
+    }
+
+    .btn-secondary {
+      background: transparent;
+      color: #e5e7eb;
+      border-color: rgba(148, 163, 184, 0.9);
+    }
+
+    .btn-secondary:hover {
+      background: rgba(15, 23, 42, 0.7);
+    }
+
+    .hero-meta {
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+
+    .hero-meta strong {
+      color: #e5e7eb;
+      font-weight: 500;
+    }
+
+    .hero-card {
+      background: radial-gradient(circle at top left, rgba(56, 189, 248, 0.2), rgba(15, 23, 42, 0.9));
+      border-radius: 1.5rem;
+      padding: 1.6rem;
+      border: 1px solid rgba(148, 163, 184, 0.5);
+      box-shadow: 0 20px 45px rgba(15, 23, 42, 0.7);
+    }
+
+    .hero-card h2 {
+      font-size: 1.1rem;
+      margin-bottom: 0.6rem;
+    }
+
+    .hero-card p {
+      font-size: 0.9rem;
+      margin-bottom: 1rem;
+      color: #e5e7eb;
+    }
+
+    .hero-list {
+      list-style: none;
+      margin-bottom: 1.2rem;
+      font-size: 0.9rem;
+      color: #e5e7eb;
+    }
+
+    .hero-list li {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.5rem;
+      margin-bottom: 0.4rem;
+    }
+
+    .hero-bullet {
+      width: 7px;
+      height: 7px;
+      border-radius: 999px;
+      background: #38bdf8;
+      margin-top: 0.35rem;
+      flex-shrink: 0;
+    }
+
+    .hero-tagline {
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.12em;
+      color: #bfdbfe;
+      margin-bottom: 0.5rem;
+    }
+
+    main {
+      padding: 3rem 0 3.5rem;
+    }
+
+    section {
+      padding: 2.5rem 0;
+      border-bottom: 1px solid #e5e7eb;
+      background: #f7f7fa;
+    }
+
+    section:nth-of-type(even) {
+      background: #ffffff;
+    }
+
+    h2.section-title {
+      font-size: 1.6rem;
+      margin-bottom: 1rem;
+      color: #0f172a;
+    }
+
+    .section-subtitle {
+      font-size: 0.95rem;
+      color: #6b7280;
+      margin-bottom: 1.8rem;
+      max-width: 34rem;
+    }
+
+    .two-column {
+      display: grid;
+      grid-template-columns: 1.2fr 1fr;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    .about-highlight {
+      background: #eff6ff;
+      border-left: 4px solid #3b82f6;
+      padding: 1rem 1.1rem;
+      border-radius: 0.7rem;
+      font-size: 0.9rem;
+      color: #1f2937;
+      margin-top: 1rem;
+    }
+
+    .pill-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 0.6rem;
+      margin-top: 1rem;
+    }
+
+    .pill {
+      padding: 0.3rem 0.75rem;
+      border-radius: 999px;
+      background: #e0f2fe;
+      font-size: 0.8rem;
+      color: #0369a1;
+      border: 1px solid #bae6fd;
+    }
+
+    .card-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+      gap: 1.6rem;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 1rem;
+      padding: 1.4rem 1.5rem;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 10px 30px rgba(148, 163, 184, 0.15);
+    }
+
+    .card h3 {
+      font-size: 1.05rem;
+      margin-bottom: 0.4rem;
+      color: #111827;
+    }
+
+    .card span {
+      display: block;
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin-bottom: 0.4rem;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #374151;
+      margin-bottom: 0.7rem;
+    }
+
+    .card ul {
+      list-style: none;
+      font-size: 0.86rem;
+      color: #4b5563;
+      margin-bottom: 0.7rem;
+    }
+
+    .card ul li::before {
+      content: "• ";
+      color: #0284c7;
+    }
+
+    .pill-meta {
+      display: inline-flex;
+      flex-wrap: wrap;
+      gap: 0.4rem;
+      margin-top: 0.5rem;
+      font-size: 0.78rem;
+      color: #4b5563;
+    }
+
+    .pill-meta span {
+      background: #eff6ff;
+      border-radius: 999px;
+      padding: 0.2rem 0.6rem;
+      border: 1px solid #dbeafe;
+    }
+
+    .testimonials {
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 2rem;
+      align-items: stretch;
+    }
+
+    .quote-card {
+      background: #111827;
+      color: #e5e7eb;
+      border-radius: 1.2rem;
+      padding: 1.4rem 1.5rem;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .quote-mark {
+      position: absolute;
+      top: -15px;
+      left: 15px;
+      font-size: 4rem;
+      color: rgba(55, 65, 81, 0.5);
+    }
+
+    .quote {
+      font-size: 0.95rem;
+      margin-top: 1rem;
+      margin-bottom: 0.8rem;
+    }
+
+    .quote-author {
+      font-size: 0.85rem;
+      color: #9ca3af;
+    }
+
+    .mini-quotes {
+      display: flex;
+      flex-direction: column;
+      gap: 0.7rem;
+      font-size: 0.85rem;
+      color: #4b5563;
+    }
+
+    .mini-quotes span {
+      display: block;
+      font-size: 0.8rem;
+      color: #6b7280;
+    }
+
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1.1fr 1fr;
+      gap: 2rem;
+      align-items: flex-start;
+    }
+
+    form {
+      background: #ffffff;
+      padding: 1.5rem 1.4rem;
+      border-radius: 1rem;
+      border: 1px solid #e5e7eb;
+      box-shadow: 0 10px 25px rgba(148, 163, 184, 0.18);
+    }
+
+    .form-row {
+      margin-bottom: 0.9rem;
+    }
+
+    label {
+      display: block;
+      font-size: 0.85rem;
+      margin-bottom: 0.3rem;
+      color: #374151;
+    }
+
+    input,
+    textarea,
+    select {
+      width: 100%;
+      padding: 0.5rem 0.6rem;
+      border-radius: 0.5rem;
+      border: 1px solid #d1d5db;
+      font-size: 0.9rem;
+      font-family: inherit;
+      resize: vertical;
+    }
+
+    input:focus,
+    textarea:focus,
+    select:focus {
+      outline: none;
+      border-color: #0ea5e9;
+      box-shadow: 0 0 0 2px rgba(56, 189, 248, 0.25);
+    }
+
+    textarea {
+      min-height: 100px;
+    }
+
+    .contact-note {
+      font-size: 0.9rem;
+      color: #4b5563;
+      margin-bottom: 0.8rem;
+    }
+
+    .contact-meta {
+      font-size: 0.85rem;
+      color: #6b7280;
+      margin-top: 1.2rem;
+    }
+
+    .contact-meta p {
+      margin-bottom: 0.4rem;
+    }
+
+    footer {
+      padding: 1.4rem 0 1.6rem;
+      background: #020617;
+      color: #9ca3af;
+      font-size: 0.8rem;
+    }
+
+    footer .footer-inner {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 0.7rem;
+    }
+
+    footer a {
+      color: #e5e7eb;
+    }
+
+    footer a:hover {
+      text-decoration: underline;
+    }
+
+    @media (max-width: 800px) {
+      nav {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.5rem;
+      }
+
+      .nav-links {
+        width: 100%;
+        justify-content: flex-start;
+        flex-wrap: wrap;
+      }
+
+      .hero {
+        padding-top: 3rem;
+      }
+
+      .hero-grid,
+      .two-column,
+      .testimonials,
+      .contact-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero-card {
+        margin-top: 1rem;
+      }
+
+      section {
+        padding: 2rem 0;
+      }
+    }
+
+    @media (max-width: 500px) {
+      .hero-buttons {
+        flex-direction: column;
+        align-items: stretch;
+      }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="container">
+      <nav>
+        <div class="logo">Robert Monroe • Consciousness Workshops</div>
+        <div class="nav-links">
+          <a href="#about">About</a>
+          <a href="#workshops">Workshops</a>
+          <a href="#testimonials">Testimonials</a>
+          <a href="#contact">Contact</a>
+        </div>
+      </nav>
+    </div>
+  </header>
+
+  <section class="hero">
+    <div class="container hero-grid">
+      <div>
+        <div class="hero-highlight">
+          Exploring Consciousness • Outreach Workshops
+        </div>
+        <h1>
+          Experiential workshops in <span>expanded states of consciousness</span>.
+        </h1>
+        <p>
+          I facilitate in‑person and online workshops that introduce practical tools for exploring non‑ordinary states
+          of awareness in a grounded, repeatable way. Designed for both newcomers and experienced explorers who want to go deeper.
+        </p>
+        <div class="hero-buttons">
+          <a href="#workshops" class="btn btn-primary">View upcoming workshops</a>
+          <a href="#contact" class="btn btn-secondary">Host a workshop</a>
+        </div>
+        <p class="hero-meta">
+          <strong>Format:</strong> Small group, experiential, evidence‑informed •
+          <strong>Focus:</strong> Direct experience, integration, and practical application
+        </p>
+      </div>
+
+      <div class="hero-card">
+        <div class="hero-tagline">What participants explore</div>
+        <h2>Frameworks and tools for inner exploration</h2>
+        <p>
+          Each workshop blends audio‑guided sessions, clear models of consciousness, and lots of time for
+          reflection and discussion.
+        </p>
+        <ul class="hero-list">
+          <li>
+            <div class="hero-bullet"></div>
+            <div>Gentle, progressive journeys into altered and expanded states of consciousness.</div>
+          </li>
+          <li>
+            <div class="hero-bullet"></div>
+            <div>Simple tools to increase self‑awareness, intuition, and inner stability.</div>
+          </li>
+          <li>
+            <div class="hero-bullet"></div>
+            <div>Space for questions, integration, and real‑world application.</div>
+          </li>
+        </ul>
+        <p class="hero-meta">
+          Ideal for personal growth groups, wellness centers, spiritual communities, and curious individuals.
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <main>
+    <section id="about">
+      <div class="container two-column">
+        <div>
+          <h2 class="section-title">About Robert Monroe</h2>
+          <p class="section-subtitle">
+            I specialize in guiding people into safe, structured explorations of consciousness, helping them translate
+            extraordinary experiences into grounded, meaningful change in everyday life.
+          </p>
+          <p>
+            My work as an outreach trainer is focused on experiential learning. Rather than asking you to adopt any
+            particular belief system, I provide a framework, tools, and a supportive environment so you can draw your
+            own conclusions from your direct inner experience.
+          </p>
+          <p>
+            Workshops are designed to be accessible, respectful of diverse backgrounds, and rooted in curiosity,
+            discernment, and self‑responsibility.
+          </p>
+          <div class="about-highlight">
+            These programs are educational and exploratory in nature. They are not a substitute for medical, psychological,
+            or other professional care, and no specific outcomes can be promised.
+          </div>
+        </div>
+        <div>
+          <h3 style="font-size: 1rem; margin-bottom: 0.5rem; color:#111827;">
+            What participants often report
+          </h3>
+          <ul style="list-style:none; font-size:0.9rem; color:#374151; margin-bottom:1rem;">
+            <li>• A deeper sense of inner stillness and clarity</li>
+            <li>• Insight into life purpose and direction</li>
+            <li>• Reduced fear around change and transition</li>
+            <li>• Greater trust in intuition and inner guidance</li>
+          </ul>
+          <div class="pill-row">
+            <span class="pill">Exploring consciousness</span>
+            <span class="pill">Altered states</span>
+            <span class="pill">Inner guidance</span>
+            <span class="pill">Personal growth</span>
+            <span class="pill">Heart‑centered awareness</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="workshops">
+      <div class="container">
+        <h2 class="section-title">Workshops and formats</h2>
+        <p class="section-subtitle">
+          Choose from several formats, or reach out to design a program tailored to your group, organization, or
+          retreat center.
+        </p>
+
+        <div class="card-grid">
+          <div class="card">
+            <h3>Intro to Exploring Consciousness</h3>
+            <span>Half‑day or full‑day | Beginner friendly</span>
+            <p>
+              A foundational workshop introducing core models of consciousness and guided experiences that help you
+              recognize and stabilize expanded states.
+            </p>
+            <ul>
+              <li>Opening circle and orientation</li>
+              <li>Multiple guided audio sessions</li>
+              <li>Integration and journaling time</li>
+              <li>Q&amp;A and next‑steps practices</li>
+            </ul>
+            <div class="pill-meta">
+              <span>Ideal group size: 8–20</span>
+              <span>Online or in person</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Deepening the Journey</h3>
+            <span>Weekend intensive | Previous experience helpful</span>
+            <p>
+              For those who have already explored non‑ordinary states and want to deepen their practice, increase
+              clarity, and explore inner guidance more systematically.
+            </p>
+            <ul>
+              <li>Progressive, multi‑stage journeys</li>
+              <li>Working with intention and questions</li>
+              <li>Exploring symbolic and subtle perception</li>
+              <li>Group sharing and synthesis</li>
+            </ul>
+            <div class="pill-meta">
+              <span>Ideal group size: 8–16</span>
+              <span>Retreat or residential setting recommended</span>
+            </div>
+          </div>
+
+          <div class="card">
+            <h3>Custom Programs &amp; Outreach</h3>
+            <span>For centers, groups, and organizations</span>
+            <p>
+              Co‑create a workshop that fits your community’s needs—anything from a 2‑hour introduction to a multi‑day
+              retreat focused on consciousness, resilience, and inner development.
+            </p>
+            <ul>
+              <li>Flexible length and depth</li>
+              <li>Tailored to your audience</li>
+              <li>Can integrate with existing programs</li>
+              <li>Options for ongoing follow‑up sessions</li>
+            </ul>
+            <div class="pill-meta">
+              <span>Contact to discuss dates and pricing</span>
+              <span>Available online and on‑site</span>
+            </div>
+          </div>
+        </div>
+
+        <p style="font-size:0.85rem; color:#6b7280; margin-top:1.4rem;">
+          All workshops are educational and experiential. They are not clinical treatment, therapy, or a replacement
+          for professional care.
+        </p>
+      </div>
+    </section>
+
+    <section id="testimonials">
+      <div class="container testimonials">
+        <div class="quote-card">
+          <div class="quote-mark">“</div>
+          <h2 class="section-title" style="color:#e5e7eb; margin-bottom:0.4rem;">Participant reflections</h2>
+          <p class="section-subtitle" style="color:#9ca3af; margin-bottom:1rem;">
+            Every workshop is different, but a common theme is a deeper connection with one’s own inner life.
+          </p>
+          <p class="quote">
+            “I came in curious and a little skeptical. The way the workshop was structured—clear explanations, guided
+            sessions, and time to discuss what we experienced—made it feel both safe and surprisingly tangible. I left
+            with practices I can actually use on my own.”
+          </p>
+          <p class="quote-author">
+            — Workshop participant
+          </p>
+        </div>
+        <div class="mini-quotes">
+          <div>
+            “The audio journeys were powerful, but what helped most was the framing around them. Nothing was pushed—
+            we were invited to explore at our own pace.”
+            <span>— Participant</span>
+          </div>
+          <div>
+            “I’ve done a lot of meditation, but this was different. It gave language and structure to experiences I
+            didn’t know how to talk about.”
+            <span>— Participant</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <div class="container contact-grid">
+        <div>
+          <h2 class="section-title">Request a workshop or ask a question</h2>
+          <p class="section-subtitle">
+            Use this form to inquire about upcoming dates, hosting a program for your group, or customizing a workshop
+            for your community.
+          </p>
+
+          <form action="mailto:your-email@example.com" method="post" enctype="text/plain">
+            <div class="form-row">
+              <label for="name">Name</label>
+              <input type="text" id="name" name="Name" required />
+            </div>
+            <div class="form-row">
+              <label for="email">Email</label>
+              <input type="email" id="email" name="Email" required />
+            </div>
+            <div class="form-row">
+              <label for="org">Organization / group (optional)</label>
+              <input type="text" id="org" name="Organization" />
+            </div>
+            <div class="form-row">
+              <label for="interest">What are you interested in?</label>
+              <select id="interest" name="Interest">
+                <option value="intro">Intro to Exploring Consciousness</option>
+                <option value="deepening">Deepening the Journey</option>
+                <option value="custom">Custom program for my group</option>
+                <option value="online">Online session</option>
+                <option value="other">Other / not sure yet</option>
+              </select>
+            </div>
+            <div class="form-row">
+              <label for="message">Tell me about your intentions, dates, and location</label>
+
